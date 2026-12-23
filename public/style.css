@@ -1,0 +1,167 @@
+:root {
+    --main-color: #0047ab;
+    --accent-color: #00008b;
+    --bg-color: #f0f8ff;
+    --white: #ffffff;
+    --text-color: #1a1a4d;
+    --error-color: #a30000;
+    --main-font: Arial, sans-serif;
+    --title-font: "Times New Roman", serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Базовые стили рассчитаны на телефон (mobile-first) */
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--main-font);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: var(--title-font);
+    color: var(--accent-color);
+}
+
+header, footer {
+    padding: 10px;
+    background-color: var(--main-color);
+    color: var(--white);
+    text-align: center;
+}
+
+header h1, header p {
+    margin: 0;
+    color: var(--white);
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 15px 15px;
+}
+
+progress {
+    width: 100%;
+    height: 20px;
+    accent-color: var(--main-color);
+}
+
+input, textarea, select, button {
+    font: inherit;
+    color: var(--text-color);
+    background-color: var(--white);
+    border: 2px solid var(--main-color);
+    border-radius: 4px;
+    padding: 8px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    text-decoration: underline;
+}
+
+button.primary {
+    background-color: var(--main-color);
+    color: var(--white);
+}
+
+button.primary:hover {
+    background-color: var(--accent-color);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+}
+
+.filters, form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.error {
+    color: var(--error-color);
+}
+
+.tasks {
+    display: grid;
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+}
+
+.task {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    background-color: var(--white);
+    border: 2px solid var(--main-color);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.task h3, .task p {
+    margin: 0 0 6px;
+}
+
+/* Приоритет подписан текстом, полоса слева только дополняет подпись */
+.task.low { border-left: 8px solid #6fa8ff; }
+.task.medium { border-left: 8px solid var(--main-color); }
+.task.high { border-left: 8px solid var(--error-color); }
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+dialog {
+    width: min(450px, calc(100% - 20px));
+    border: 2px solid var(--main-color);
+    border-radius: 8px;
+    color: var(--text-color);
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 40, 0.6);
+}
+
+form h2 {
+    margin: 0;
+}
+
+/* Планшет */
+@media (min-width: 601px) {
+    .filters {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-end;
+    }
+
+    .tasks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Компьютер */
+@media (min-width: 1025px) {
+    .tasks {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

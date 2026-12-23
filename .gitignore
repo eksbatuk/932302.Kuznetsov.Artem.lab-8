@@ -1,0 +1,10 @@
+node_modules/
+*.db
+*.db-journal
+*.log
+.env
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store

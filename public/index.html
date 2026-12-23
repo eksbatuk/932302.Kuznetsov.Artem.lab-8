@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Трекер задач</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Трекер задач</h1>
+        <p>Кузнецов Артём</p>
+    </header>
+
+    <main>
+        <section aria-labelledby="progress-title">
+            <h2 id="progress-title">Прогресс</h2>
+            <p id="progress-text" aria-live="polite">Загрузка…</p>
+            <progress id="progress" value="0" max="1" aria-labelledby="progress-text"></progress>
+        </section>
+
+        <section aria-labelledby="list-title">
+            <h2 id="list-title">Задачи</h2>
+            <div class="filters">
+                <label>Статус
+                    <select id="filter-status">
+                        <option value="">Все</option>
+                        <option value="pending">Ожидает</option>
+                        <option value="in_progress">В работе</option>
+                        <option value="done">Выполнена</option>
+                    </select>
+                </label>
+                <label>Приоритет
+                    <select id="filter-priority">
+                        <option value="">Все</option>
+                        <option value="low">Низкий</option>
+                        <option value="medium">Средний</option>
+                        <option value="high">Высокий</option>
+                    </select>
+                </label>
+                <label>Дата создания
+                    <select id="sort">
+                        <option value="desc">Сначала новые</option>
+                        <option value="asc">Сначала старые</option>
+                    </select>
+                </label>
+                <button type="button" class="primary" id="add-btn" aria-haspopup="dialog">Добавить задачу</button>
+            </div>
+            <p class="error" id="list-error" role="alert"></p>
+            <p id="empty" hidden>Задач нет.</p>
+            <ul class="tasks" id="tasks"></ul>
+        </section>
+    </main>
+
+    <dialog id="dialog" aria-labelledby="dialog-title">
+        <form id="form" novalidate>
+            <h2 id="dialog-title">Новая задача</h2>
+            <label>Название
+                <input type="text" name="title" required>
+            </label>
+            <label>Описание
+                <textarea name="description" rows="4"></textarea>
+            </label>
+            <label>Приоритет
+                <select name="priority">
+                    <option value="low">Низкий</option>
+                    <option value="medium" selected>Средний</option>
+                    <option value="high">Высокий</option>
+                </select>
+            </label>
+            <label>Статус
+                <select name="status">
+                    <option value="pending" selected>Ожидает</option>
+                    <option value="in_progress">В работе</option>
+                    <option value="done">Выполнена</option>
+                </select>
+            </label>
+            <p class="error" id="form-error" role="alert"></p>
+            <div class="actions">
+                <button type="submit" class="primary">Сохранить</button>
+                <button type="button" id="cancel-btn">Отмена</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer>
+        <p>&copy; 2026 Кузнецов Артём</p>
+    </footer>
+</body>
+</html>
